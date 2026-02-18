@@ -1,22 +1,36 @@
 
 import React, { useRef } from 'react';
 import { RAMADAN_DAYS } from '../constants';
+import { User } from '../types';
 
 interface SidebarProps {
+  user: User;
   activeTab: 'planner' | 'guidance';
   setActiveTab: (tab: 'planner' | 'guidance') => void;
   currentDay: number;
   setDay: (idx: number) => void;
   onExport: () => void;
   onImport: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  onLogout: () => void;
   closeSidebar: () => void;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, currentDay, setDay, onExport, onImport, closeSidebar }) => {
+const Sidebar: React.FC<SidebarProps> = ({ 
+  user,
+  activeTab, 
+  setActiveTab, 
+  currentDay, 
+  setDay, 
+  onExport, 
+  onImport, 
+  onLogout,
+  closeSidebar 
+}) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   return (
     <aside className="w-72 sidebar-gradient text-white flex flex-col shrink-0 h-screen shadow-2xl overflow-hidden">
+      {/* User Profile Section */}
       <div className="p-6 md:p-8 flex flex-col items-center text-center border-b border-white/10 relative">
         <button 
           onClick={closeSidebar}
@@ -28,16 +42,26 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, currentDay, 
         </button>
 
         <div className="relative mb-3 md:mb-4">
-          <div className="absolute inset-0 bg-yellow-400 blur-xl opacity-20"></div>
+          <div className="absolute inset-0 bg-amber-400 blur-2xl opacity-10"></div>
           <img 
             src="https://i.ibb.co.com/2124mpdX/pngtree-ramadan-logo-art-premeum-png-image-15506448-removebg-preview.png" 
-            alt="Ramadan Moon" 
-            className="w-16 h-16 md:w-20 md:h-20 relative z-10 drop-shadow-[0_0_10px_rgba(251,191,36,0.3)]" 
+            alt="Logo" 
+            className="w-16 h-16 md:w-20 md:h-20 relative z-10" 
           />
         </div>
-        <div>
-            <h1 className="text-xl md:text-2xl font-bold text-amber-400 tracking-wide">রমাদান প্ল্যানার</h1>
-            <p className="text-[10px] text-emerald-100/50 uppercase tracking-widest mt-1">Tanvir Haider</p>
+        
+        <div className="mb-4">
+            <h1 className="text-xl font-bold text-amber-400 leading-tight">রমাদান প্ল্যানার</h1>
+            <div className="mt-4 bg-white/5 rounded-2xl p-3 border border-white/5">
+              <p className="text-[10px] text-emerald-300 uppercase font-black tracking-widest mb-1">লগইন করা আছে</p>
+              <p className="text-sm font-bold text-white truncate px-2">{user.name}</p>
+              <button 
+                onClick={onLogout}
+                className="mt-2 text-[10px] text-amber-400 hover:text-amber-300 font-bold uppercase transition-colors"
+              >
+                লগআউট করুন
+              </button>
+            </div>
         </div>
       </div>
 
@@ -71,18 +95,18 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, currentDay, 
         </div>
 
         <div className="pt-8 border-t border-white/10 mt-6 space-y-1">
-          <p className="text-[10px] font-bold text-emerald-300/40 uppercase px-5 mb-3 tracking-widest">ব্যাকআপ</p>
+          <p className="text-[10px] font-bold text-emerald-300/40 uppercase px-5 mb-3 tracking-widest">আপনার রেকর্ড</p>
           <button 
             onClick={onExport}
             className="w-full text-left px-5 py-2 text-sm text-emerald-100 hover:bg-white/10 rounded-lg flex items-center gap-3 transition-colors"
           >
-            📥 ডাটা ডাউনলোড
+            📥 ডাটা ডাউনলোড (JSON)
           </button>
           <button 
             onClick={() => fileInputRef.current?.click()}
             className="w-full text-left px-5 py-2 text-sm text-emerald-100 hover:bg-white/10 rounded-lg flex items-center gap-3 transition-colors"
           >
-            📤 ডাটা আপলোড
+            📤 ডাটা আপলোড (JSON)
           </button>
           <input type="file" ref={fileInputRef} onChange={onImport} accept=".json" className="hidden" />
         </div>
